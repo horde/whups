@@ -19,11 +19,13 @@ namespace Horde\Whups\Controller;
 
 use Horde;
 use Horde\Core\Service\PrefsService;
+use Horde\Core\Session\HordeSession;
 use Horde_Core_Factory_BlockCollection;
 use Horde_Notification_Handler;
 use Horde_PageOutput;
 use Horde_Registry;
 use Horde\Core\Session\SessionAccess;
+use Horde\Token\Token;
 use Horde_Url;
 use Horde\Whups\Service\UrlGenerator;
 use Horde\Whups\Service\TopbarSearch;
@@ -41,6 +43,7 @@ class MyBugsEditController implements RequestHandlerInterface
         private readonly Horde_PageOutput $pageOutput,
         private readonly Horde_Registry $registry,
         private readonly SessionAccess $session,
+        private readonly Token $tokenService,
         private readonly TopbarSearch $topbarSearch,
         private readonly PrefsService $prefs,
         private readonly UrlGenerator $urlGenerator,
@@ -76,7 +79,9 @@ class MyBugsEditController implements RequestHandlerInterface
         // Render the editor page.
         $title = sprintf(_("My %s :: Add Content"), $this->registry->get('name'));
 
-        $html = $this->renderChrome($title, function () use ($layout, $blocks) {
+        $token = (string) $this->tokenService->generate(HordeSession::CSRF_SEED)->token;
+
+        $html = $this->renderChrome($title, function () use ($layout, $blocks, $token) {
             // Topbar search.
             $this->topbarSearch->apply();
 
@@ -84,7 +89,9 @@ class MyBugsEditController implements RequestHandlerInterface
             $this->notification->notify(['listeners' => 'status']);
 
             // Horde-provided portal editor template.
-            // The template reads $layout and $GLOBALS['injector'] for max_blocks permission.
+            // The template reads $layout, $blocks and $token (CSRF token for the
+            // forms) from this scope and $GLOBALS['injector'] for the
+            // max_blocks permission.
             require $this->registry->get('templates', 'horde') . '/portal/edit.inc';
         });
 

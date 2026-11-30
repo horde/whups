@@ -40,5 +40,6 @@ $page_output->header([
     'title' => sprintf(_("My %s :: Add Content"), $registry->get('name')),
 ]);
 $notification->notify(['listeners' => 'status']);
+$token = $session->getToken();
 require $registry->get('templates', 'horde') . '/portal/edit.inc';
 $page_output->footer();
