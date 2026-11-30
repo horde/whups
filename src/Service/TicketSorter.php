@@ -50,7 +50,8 @@ class TicketSorter
         }
 
         $sortBy = $by;
-        $sortDir = $dir;
+        // SQL prefs backends return the direction as a string.
+        $sortDir = is_array($dir) ? array_map('intval', $dir) : (int) $dir;
 
         $tickets = array_map(
             static function (array $ticket) use ($sortBy): array {
