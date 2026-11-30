@@ -186,6 +186,6 @@ class TicketSorter
             $bVal = implode('', (array) $bVal);
         }
 
-        return $sortdir ? strcoll($bVal, $aVal) : strcoll($aVal, $bVal);
+        return $sortdir ? \Horde\Util\Collation::compare($bVal, $aVal) : \Horde\Util\Collation::compare($aVal, $bVal);
     }
 }

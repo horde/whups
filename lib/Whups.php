@@ -1,6 +1,6 @@
 <?php
-use Horde\Whups\WhupsConfig;
 
+use Horde\Whups\WhupsConfig;
 /**
  * Copyright 2001-2026 Robert E. Coyle <robertecoyle@hotmail.com>
  * Copyright 2001-2026 Horde LLC (http://www.horde.org/)
@@ -290,7 +290,7 @@ class Whups
         }
 
         // String comparison
-        return $sortdir ? strcoll($b_val, $a_val) : strcoll($a_val, $b_val);
+        return $sortdir ? Horde\Util\Collation::compare($b_val, $a_val) : Horde\Util\Collation::compare($a_val, $b_val);
     }
 
     /**

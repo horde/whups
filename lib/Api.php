@@ -1,6 +1,6 @@
 <?php
-use Horde\Whups\WhupsConfig;
 
+use Horde\Whups\WhupsConfig;
 use Horde\Util\Util;
 use Horde\Whups\Domain\QueueRepositoryInterface;
 use Horde\Whups\Domain\TicketRepositoryInterface;
@@ -518,7 +518,7 @@ class Whups_Api extends Horde_Registry_Api
             return version_compare($b['name'], $a['name']);
         }
         if (!$a_number && !$b_number) {
-            return strcoll($b['name'], $a['name']);
+            return Horde\Util\Collation::compare($b['name'], $a['name']);
         }
         return $a_number ? 1 : -1;
     }

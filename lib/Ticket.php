@@ -1,6 +1,6 @@
 <?php
-use Horde\Whups\WhupsConfig;
 
+use Horde\Whups\WhupsConfig;
 /**
  * The Whups_Ticket class encapsulates some logic relating to tickets, sending
  * updates, etc.

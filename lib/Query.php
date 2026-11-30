@@ -1,6 +1,6 @@
 <?php
-use Horde\Whups\WhupsConfig;
 
+use Horde\Whups\WhupsConfig;
 /**
  * Copyright 2001-2026 Robert E. Coyle <robertecoyle@hotmail.com>
  * Copyright 2001-2026 Horde LLC (http://www.horde.org/)

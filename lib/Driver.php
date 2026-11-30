@@ -1,6 +1,6 @@
 <?php
-use Horde\Whups\WhupsConfig;
 
+use Horde\Whups\WhupsConfig;
 /**
  * Base class for Whups' storage backend.
  *
