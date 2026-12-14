@@ -554,7 +554,7 @@ class Whups_Ticket
             } else {
                 $id = 1;
             }
-            $vfs->writeData($dir, $id, $message, true);
+            $vfs->writeData($dir, (string) $id, $message, true);
             $vfs->writeData($dir, 'id', $id);
         } catch (Horde_Vfs_Exception $e) {
             throw new Whups_Exception($e);
@@ -574,7 +574,8 @@ class Whups_Ticket
     {
         $vfs = $this->_getVfs();
         $dir = Whups::VFS_MESSAGE_PATH . '/' . $this->_id;
-        if (!$vfs->exists($dir, $message)) {
+        $filename = (string) $message;
+        if (!$vfs->exists($dir, $filename)) {
             throw new Whups_Exception(
                 sprintf(_("Message %d not found."), $message),
                 'horde.error'
@@ -582,7 +583,7 @@ class Whups_Ticket
         }
 
         try {
-            $vfs->deleteFile($dir, $message);
+            $vfs->deleteFile($dir, $filename);
         } catch (Horde_Vfs_Exception $e) {
             throw new Whups_Exception($e);
         }
