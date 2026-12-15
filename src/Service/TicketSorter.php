@@ -179,7 +179,7 @@ class TicketSorter
         if ((is_numeric($aVal) || $aVal === null)
             && (is_numeric($bVal) || $bVal === null)
         ) {
-            return (int) ($sortdir ? ($bVal > $aVal) : ($aVal > $bVal));
+            return $sortdir ? ($bVal <=> $aVal) : ($aVal <=> $bVal);
         }
 
         if (is_array($aVal) || is_array($bVal)) {
