@@ -174,11 +174,12 @@ class Whups_Application extends Horde_Registry_Application
      */
     protected function _init()
     {
-        $config = $injector->get('WhupsConfig');
-        $GLOBALS['whups_driver'] = $GLOBALS['injector']
+        $injector = $GLOBALS['injector'];
+        $config = $injector->get(WhupsConfig::class);
+        $GLOBALS['whups_driver'] = $injector
             ->getInstance('Whups_Factory_Driver')
             ->create();
-        $GLOBALS['injector']->setInstance('Whups_Driver', $GLOBALS['whups_driver']);
+        $injector->setInstance('Whups_Driver', $GLOBALS['whups_driver']);
 
         /* Inject metadata cache into driver if configured. */
         $metadataLifetime = (int) ($config->get('cache.metadata_lifetime') ?? 0);
