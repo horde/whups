@@ -803,7 +803,7 @@ class Whups
         $showname = true,
         $html = false
     ) {
-        $config = $injector->get('WhupsConfig');
+        $config = $GLOBALS['injector']->get(WhupsConfig::class);
         if (!is_null($user) && empty($user)) {
             return '';
         }
@@ -1116,7 +1116,7 @@ class Whups
      */
     public static function getAttachments($ticket, $name = null)
     {
-        $config = $injector->get('WhupsConfig');
+        $config = $GLOBALS['injector']->get(WhupsConfig::class);
         if (empty($config->get('vfs.type'))) {
             return;
         }
