@@ -458,8 +458,9 @@ abstract class Whups_Driver
      */
     public function mail(array $opts)
     {
-        $config = $injector->get('WhupsConfig');
-        global $conf, $registry, $prefs;
+        global $conf, $injector, $registry, $prefs;
+
+        $config = $injector->get(WhupsConfig::class);
 
         $opts = array_merge(['ticket' => false, 'new' => false], $opts);
 
@@ -696,7 +697,7 @@ abstract class Whups_Driver
      */
     public function formatComments($comments, $ticket)
     {
-        $config = $injector->get('WhupsConfig');
+        $config = $GLOBALS['injector']->get(WhupsConfig::class);
         $text = '';
         foreach ($comments as $comment) {
             if (!empty($comment['comment_text'])) {
