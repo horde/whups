@@ -25,9 +25,8 @@ class Whups_Factory_Driver extends Horde_Core_Factory_Base
      */
     public function create($driver = null, $params = [])
     {
-        $config = $injector->get('WhupsConfig');
         if (is_null($driver)) {
-            $driver = $config->get('tickets.driver');
+            $driver = $this->_injector->get(WhupsConfig::class)->get('tickets.driver');
         }
         if (!empty($this->_instances[$driver])) {
             return $this->_instances[$driver];
