@@ -220,7 +220,7 @@ class Whups_Query
      */
     public function getTabs(Variables|Horde_Variables $vars)
     {
-        $config = $injector->get('WhupsConfig');
+        $config = $GLOBALS['injector']->get(WhupsConfig::class);
         // Create a few variables that are reused.
         $webroot = $GLOBALS['registry']->get('webroot', 'whups');
         $queryurl = new Horde_Url($webroot . '/query/builder');

@@ -643,7 +643,7 @@ class Whups_Driver_Sql extends Whups_Driver implements Whups_Driver_DriverBasedR
      */
     public function deleteTicket($id)
     {
-        $config = $injector->get('WhupsConfig');
+        $config = $GLOBALS['injector']->get(WhupsConfig::class);
         $id = (int) $id;
 
         $tables = [
@@ -1459,7 +1459,7 @@ class Whups_Driver_Sql extends Whups_Driver implements Whups_Driver_DriverBasedR
      */
     public function deleteHistory($transaction)
     {
-        $config = $injector->get('WhupsConfig');
+        $config = $GLOBALS['injector']->get(WhupsConfig::class);
         $transaction = (int) $transaction;
         $this->_db->beginDbTransaction();
 

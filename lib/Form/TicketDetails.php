@@ -13,8 +13,8 @@ class Whups_Form_TicketDetails extends Horde_Form
      */
     public function __construct($vars, $ticket, $title = '')
     {
-        $config = $injector->get('WhupsConfig');
         parent::__construct($vars, $title);
+        $config = $GLOBALS['injector']->get(WhupsConfig::class);
 
         $date_params = [$GLOBALS['prefs']->getValue('date_format')];
         $fields = ['summary', 'queue', 'version', 'type', 'state',
