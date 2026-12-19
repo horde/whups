@@ -274,7 +274,8 @@ class Whups_Ticket
      */
     public function commit($user = null, $transaction = null, $notify = true)
     {
-        global $conf, $whups_driver;
+        global $whups_driver;
+        $config = $GLOBALS['injector']->get(WhupsConfig::class);
 
         if (!count($this->_changes)) {
             return;
@@ -388,13 +389,13 @@ class Whups_Ticket
                     break;
 
                 case 'message':
-                    if (isset($conf['vfs']['type'])) {
+                    if (!empty($config->get('vfs.type'))) {
                         $updates['message'] = $this->addMessage($value);
                     }
                     break;
 
                 case 'delete-message':
-                    if (isset($conf['vfs']['type'])) {
+                    if (!empty($config->get('vfs.type'))) {
                         $this->deleteMessage($value);
                         // Store the deleted message id in the updates array for the
                         // log.
@@ -479,9 +480,9 @@ class Whups_Ticket
      */
     public function delete()
     {
-        $config = $injector->get('WhupsConfig');
         global $whups_driver;
 
+        $config = $GLOBALS['injector']->get(WhupsConfig::class);
         /* Build message template. */
         $view = new Horde_View(['templatePath' => WHUPS_BASE . '/config']);
         $view->date = DateFormat::formatDate(time(), $GLOBALS['prefs']->getValue('date_format'));
@@ -793,7 +794,9 @@ class Whups_Ticket
      */
     public function notify($author, $isNew, $listeners = [])
     {
-        global $conf, $whups_driver;
+        global $whups_driver;
+
+        $config = $GLOBALS['injector']->get(WhupsConfig::class);
 
         /* Get the attributes for this ticket. */
         $attributes = $whups_driver->getAttributesForType($this->get('type'));
@@ -951,7 +954,7 @@ class Whups_Ticket
         $view = new Horde_View(['templatePath' => WHUPS_BASE . '/config']);
         $view->ticket_url = $url;
         $view->table = $table;
-        $view->dont_reply = empty($conf['mail']['reply']);
+        $view->dont_reply = empty($config->get('mail.reply'));
         $view->date = DateFormat::formatDate(time(), $GLOBALS['prefs']->getValue('date_format'));
         $view->auth_name = $GLOBALS['injector']
             ->getInstance('Horde_Core_Factory_Identity')
@@ -981,7 +984,7 @@ class Whups_Ticket
         }
 
         if (empty($listeners)) {
-            if ($conf['mail']['incl_resp']
+            if (!empty($config->get('mail.incl_resp'))
                 || !count($whups_driver->getOwners($this->_id))) {
                 /* Include all responsible.  */
                 $listeners = $whups_driver->getListeners(
@@ -1095,9 +1098,10 @@ class Whups_Ticket
      */
     protected function _getVfs()
     {
-        global $conf, $injector;
+        global $injector;
 
-        if (!isset($conf['vfs']['type'])) {
+        $config = $injector->get(WhupsConfig::class);
+        if (empty($config->get('vfs.type'))) {
             throw new Whups_Exception(
                 _("The VFS backend needs to be configured to enable attachment or message uploads."),
                 'horde.error'
