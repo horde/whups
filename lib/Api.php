@@ -1,6 +1,5 @@
 <?php
 
-use Horde\Whups\WhupsConfig;
 use Horde\Util\Util;
 use Horde\Whups\Domain\QueueRepositoryInterface;
 use Horde\Whups\Domain\TicketRepositoryInterface;
@@ -8,6 +7,7 @@ use Horde\Whups\Service\PermissionChecker;
 use Horde\Whups\Service\TicketCreationService;
 use Horde\Whups\Service\TicketQueryService;
 use Horde\Whups\Service\UrlGenerator;
+use Horde\Whups\WhupsConfig;
 
 /**
  * Whups external API interface.
@@ -328,7 +328,7 @@ class Whups_Api extends Horde_Registry_Api
      */
     public function addAttachment($ticket_id, $name, $data)
     {
-        $config = $injector->get('WhupsConfig');
+        $config = $GLOBALS['injector']->get(WhupsConfig::class);
         $ticket_id = (int) $ticket_id;
         if (empty($ticket_id)) {
             throw new Whups_Exception(_("Invalid Ticket Id"));

@@ -98,15 +98,12 @@ class Whups_Application extends Horde_Registry_Application
         $injector->bindClosure(
             UserFormatter::class,
             function ($injector) {
-                $config = $injector->get('WhupsConfig');
-                $conf = $GLOBALS['conf'] ?? [];
-
                 return new UserFormatter(
                     $injector->getInstance('Horde_Core_Factory_Identity'),
                     $injector->getInstance('Horde_Group'),
                     $injector->getInstance('Horde_Registry'),
                     $injector->getInstance('Whups_Driver'),
-                    !empty($conf['prefs']['obfuscate_email']),
+                    !empty($injector->get(WhupsConfig::class)->get('prefs.obfuscate_email')),
                 );
             },
         );

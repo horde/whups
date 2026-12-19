@@ -37,8 +37,7 @@ class Whups_Mail
      */
     public static function processMail($text, array $info, $auth_user = null)
     {
-        $config = $injector->get('WhupsConfig');
-        global $conf;
+        $config = $GLOBALS['injector']->get(WhupsConfig::class);
 
         $message = Horde_Mime_Part::parseMessage($text);
 
@@ -153,8 +152,8 @@ class Whups_Mail
             }
         }
 
-        if (empty($auth_user) && !empty($conf['mail']['username'])) {
-            $auth_user = $conf['mail']['username'];
+        if (empty($auth_user) && !empty($config->get('mail.username'))) {
+            $auth_user = $config->get('mail.username');
             if (!empty($from)) {
                 $info['user_email'] = $from;
             }

@@ -12,11 +12,11 @@ class Whups_Form_Ticket_Edit extends Horde_Form
 {
     public function __construct($vars, $ticket, $title = '')
     {
-        $config = $injector->get('WhupsConfig');
         global $whups_driver;
 
         parent::__construct($vars, $title);
         $type = $vars->get('type');
+        $config = $GLOBALS['injector']->get(WhupsConfig::class);
 
         $start_year = date('Y');
         if (is_numeric($d = $vars->get('due'))) {
