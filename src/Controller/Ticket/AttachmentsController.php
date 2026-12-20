@@ -20,6 +20,7 @@ namespace Horde\Whups\Controller\Ticket;
 use Horde;
 use Horde\Core\Service\PrefsService;
 use Horde\Date\Format as DateFormat;
+use Horde\Core\LanguageContext;
 use Horde\Whups\Controller\ResponseTrait;
 use Horde\Whups\Service\PermissionChecker;
 use Horde\Whups\Service\UrlGenerator;
@@ -106,6 +107,7 @@ class AttachmentsController implements RequestHandlerInterface
         if ($files) {
             $dateFormat = $this->prefs->getValue($uid, 'horde', 'date_format') ?: '%x';
             $timeFormat = $this->prefs->getValue($uid, 'horde', 'time_format') ?: '%X';
+            $locale = $GLOBALS['injector']->getInstance(LanguageContext::class)->getLocale();
             $vfsAttachments = $this->getAttachments((int) $id);
             $queue = $ticket->get('queue');
             $canDelete = $this->permissions->hasQueuePermission($queue, Horde_Perms::DELETE);
@@ -126,7 +128,12 @@ class AttachmentsController implements RequestHandlerInterface
                         'timestamp' => $file['timestamp'],
                         'date' => DateFormat::formatDate(
                             $file['timestamp'],
-                            $dateFormat . ' ' . $timeFormat,
+                            $dateFormat,
+                            $locale
+                        ) . ' ' . DateFormat::formatDate(
+                            $file['timestamp'],
+                            $timeFormat,
+                            $locale
                         ),
                         'user' => $this->userFormatter->format(
                             $this->userFormatter->getAttributes($file['user_id']),
