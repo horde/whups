@@ -84,10 +84,10 @@ class MyBugsController implements RequestHandlerInterface
         );
         $layoutHtml = $layout->toHtml();
 
-        $html = $this->renderChrome($title, function () use ($layoutHtml) {
-            // Topbar search.
-            $this->topbarSearch->apply();
+        // Topbar search configuration.
+        $this->topbarSearch->apply();
 
+        $html = $this->renderChrome($title, function () use ($layoutHtml) {
             // OpenSearch link.
             $this->pageOutput->addLinkTag([
                 'href' => $this->urlGenerator->absoluteUrlFor('OpenSearch'),
