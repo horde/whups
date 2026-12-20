@@ -115,7 +115,7 @@ class UserFormatter
         if (($showEmail || empty($name) || !$showName)
             && !empty($details['email'])
         ) {
-            $email = $details['email'];
+            $email = (string) $details['email'];
 
             if ($html && $this->obfuscateEmail && str_contains($email, '@')) {
                 $email = str_replace(
